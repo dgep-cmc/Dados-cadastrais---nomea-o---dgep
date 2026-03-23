@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro CMC - Nomeação</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root { --cmc-blue: #004a8e; }
+        body { background-color: #f4f7f6; font-size: 0.85rem; color: #333; }
+        .main-card { background: white; border-radius: 4px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); padding: 40px; margin: 20px auto; max-width: 1000px; border: 1px solid #dee2e6; }
+        
+        /* Posicionamento do Formulário 2 no canto superior direito */
+        .form-number { position: absolute; top: 20px; right: 40px; font-weight: bold; font-size: 1rem; color: #555; }
+        .header-logo { max-width: 150px; height: auto; }
+        .doc-title { font-weight: bold; color: #000; text-align: center; margin-top: 10px; line-height: 1.2; text-transform: uppercase; }
+        
+        .section-title { 
+            background-color: #f8f9fa; 
+            padding: 5px 12px; 
+            border: 1px solid #dee2e6;
+            margin: 20px 0 10px 0; 
+            font-weight: bold; 
+            font-size: 0.8rem;
+            color: var(--cmc-blue);
+        }
+        .form-label { font-weight: bold; font-size: 0.75rem; margin-bottom: 2px; text-transform: uppercase; color: #555; }
+        .footer-lgpd { font-size: 0.7rem; color: #444; border: 1px solid #ccc; padding: 10px; margin-top: 30px; line-height: 1.4; text-align: justify; }
+        .btn-enviar { background-color: var(--cmc-blue); color: white; font-weight: bold; padding: 15px; border-radius: 0; transition: 0.3s; width: 100%; border: none; }
+        .btn-enviar:hover { background-color: #003566; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="container position-relative">
+    <div class="main-card">
+        <div class="form-number">Formulário 2</div>
+
+        <div class="row align-items-center mb-4">
+            <div class="col-12 text-center">
+                <img src="./logo_cmc.png" alt="Câmara Municipal de Curitiba" class="header-logo mb-2">
+                <div class="doc-title">
+                    DADOS CADASTRAIS PARA NOMEAÇÃO EM CARGO EM COMISSÃO<br>
+                    <small style="font-size: 0.8rem; font-weight: normal;">Câmara Municipal de Curitiba</small>
+                </div>
+            </div>
+        </div>
+
+        <form id="cadastroForm" class="needs-validation" novalidate>
+            
+            <div class="section-title">Dados Pessoais</div>
+            <div class="row g-2">
+                <div class="col-md-7">
+                    <label class="form-label">Nome</label>
+                    <input type="text" name="nome" class="form-control form-control-sm" required>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Data de Nascimento</label>
+                    <input type="date" name="data_nascimento" class="form-control form-control-sm" required>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Doador de Órgãos?</label>
+                    <select name="doador_orgaos" class="form-select form-select-sm">
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Endereço</label>
+                    <input type="text" name="endereco" id="logradouro" class="form-control form-control-sm">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Bairro</label>
+                    <input type="text" name="bairro" id="bairro" class="form-control form-control-sm">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">CEP</label>
+                    <input type="text" name="cep" id="cep" class="form-control form-control-sm">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Cidade / Estado</label>
+                    <div class="input-group input-group-sm">
+                        <input type="text" name="cidade" id="cidade" class="form-control">
+                        <input type="text" name="estado" id="uf" class="form-control" style="max-width: 50px;">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Naturalidade / Nacionalidade</label>
+                    <div class="input-group input-group-sm">
+                        <input type="text" name="naturalidade" class="form-control" placeholder="Natural">
+                        <input type="text" name="nacionalidade" class="form-control" placeholder="Nacional">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Contatos (Telefone / Celular)</label>
+                    <div class="input-group input-group-sm">
+                        <input type="text" name="tel_contato" id="tel_contato" class="form-control" placeholder="Fixo/Recado">
+                        <input type="text" name="tel_celular" id="tel_celular" class="form-control" placeholder="Celular" required>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <label class="form-label">E-mail pessoal</label>
+                    <input type="email" name="email_pessoal" class="form-control form-control-sm">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Raça/cor¹</label>
+                    <select name="raca_cor" class="form-select form-select-sm">
+                        <option value="">Selecione...</option>
+                        <option value="Branca">Branca</option>
+                        <option value="Preta">Preta</option>
+                        <option value="Amarela">Amarela</option>
+                        <option value="Parda">Parda</option>
+                        <option value="Indígena">Indígena</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="section-title">Documentação</div>
+            <div class="row g-2">
+                <div class="col-md-4">
+                    <label class="form-label">Carteira de Identidade nº</label>
+                    <input type="text" name="rg" class="form-control form-control-sm">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">CPF/MF n°</label>
+                    <input type="text" name="cpf" id="cpf" class="form-control form-control-sm" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">PIS/PASEP</label>
+                    <input type="text" name="pis" id="pis" class="form-control form-control-sm">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Título (Nº / Zona / Seção)</label>
+                    <div class="input-group input-group-sm">
+                        <input type="text" name="titulo_n" class="form-control">
+                        <input type="text" name="titulo_zona" class="form-control" style="max-width: 60px;">
+                        <input type="text" name="titulo_secao" class="form-control" style="max-width: 60px;">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Estado Civil</label>
+                    <input type="text" name="estado_civil" class="form-control form-control-sm">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">CTPS (Nº / Série)</label>
+                    <input type="text" name="ctps" class="form-control form-control-sm">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Escolaridade² / PCD?</label>
+                    <div class="input-group input-group-sm">
+                        <input type="text" name="escolaridade" class="form-control" placeholder="Nível">
+                        <input type="text" name="pcd" class="form-control" placeholder="Deficiência?">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title">Filiação e Dependentes</div>
+            <div class="row g-2">
+                <div class="col-md-6">
+                    <label class="form-label">Filiação 1 (Pai/Mãe)</label>
+                    <input type="text" name="filiacao_1" class="form-control form-control-sm">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Filiação 2 (Pai/Mãe)</label>
+                    <input type="text" name="filiacao_2" class="form-control form-control-sm">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Cônjuge / Companheiro(a)</label>
+                    <input type="text" name="conjuge_nome" class="form-control form-control-sm">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Nasc. Cônjuge</label>
+                    <input type="date" name="conjuge_nasc" class="form-control form-control-sm">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">CPF Cônjuge</label>
+                    <input type="text" name="conjuge_cpf" id="cpf_conj" class="form-control form-control-sm">
+                </div>
+
+                <div class="col-12 mt-3"><small><b>Filhos / Enteados (Até 5):</b></small></div>
+                <div id="filhos-container"></div>
+            </div>
+
+            <div class="footer-lgpd">
+                <b>CONSENTIMENTO:</b> Ao assinar o presente termo, consinto e concordo que a Câmara Municipal de Curitiba, CNPJ n° 77.636.520/0001-10, doravante denominada Controlador, tome decisões referentes ao tratamento de seus dados pessoais, conforme a Lei nº 13.709/2018 (Lei Geral de Proteção de Dados Pessoais - LGPD). 
+            </div>
+
+            <div class="mt-4">
+                <button type="button" onclick="enviarTudo()" class="btn btn-enviar">ENVIAR PARA PLANILHA E GERAR PDF</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/inputmask@5.0.8/dist/inputmask.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwos7yJA2JLMyiknV1nI7QeCYvSwMX7Hy9fx7ZAZF4-ex9v7OrWWT0594ifO-l-ghtV/exec";
+
+    window.onload = function() {
+        const container = document.getElementById('filhos-container');
+        for (let i = 1; i <= 5; i++) {
+            container.innerHTML += `
+                <div class="row g-2 mb-1 border-bottom pb-1">
+                    <div class="col-md-6"><input type="text" name="filho_nome_${i}" class="form-control form-control-sm" placeholder="Nome do Filho ${i}"></div>
+                    <div class="col-md-3"><input type="date" name="filho_nasc_${i}" class="form-control form-control-sm"></div>
+                    <div class="col-md-3"><input type="text" name="filho_cpf_${i}" class="form-control form-control-sm cpf-mask" placeholder="CPF"></div>
+                </div>`;
+        }
+
+        Inputmask({"mask": "999.999.999-99"}).mask(document.querySelectorAll("#cpf, #cpf_conj, .cpf-mask"));
+        Inputmask({"mask": "99999-999"}).mask(document.getElementById("cep"));
+        Inputmask({"mask": "(99) 99999-9999"}).mask(document.getElementById("tel_celular"));
+        Inputmask({"mask": "(99) 9999-9999"}).mask(document.getElementById("tel_contato"));
+
+        document.getElementById('cep').addEventListener('blur', function() {
+            const cep = this.value.replace(/\D/g, '');
+            if(cep.length === 8) {
+                fetch(`https://viacep.com.br/ws/${cep}/json/`).then(r => r.json()).then(d => {
+                    if(!d.erro) {
+                        document.getElementById('logradouro').value = d.logradouro;
+                        document.getElementById('bairro').value = d.bairro;
+                        document.getElementById('cidade').value = d.localidade;
+                        document.getElementById('uf').value = d.uf;
+                    }
+                });
+            }
+        });
+    };
+
+    async function enviarTudo() {
+        const form = document.getElementById('cadastroForm');
+        if (!form.checkValidity()) { form.reportValidity(); return; }
+
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+
+        try {
+            await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(data) });
+            alert("Dados enviados à planilha com sucesso!");
+            gerarPDFOriginal(data);
+        } catch (e) {
+            alert("Erro ao sincronizar dados.");
+        }
+    }
+
+    function gerarPDFOriginal(data) {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        
+        doc.setFont("helvetica", "bold");
+        doc.text("Formulário 2", 195, 15, { align: "right" }); [cite: 1]
+        
+        doc.setFontSize(14);
+        doc.text("DADOS CADASTRAIS PARA NOMEAÇÃO EM CARGO EM COMISSÃO", 105, 30, { align: "center" }); [cite: 2, 3]
+        doc.setFontSize(10);
+        doc.text("Câmara Municipal de Curitiba", 105, 36, { align: "center" }); [cite: 4]
+        
+        doc.line(20, 40, 190, 40);
+        
+        let y = 50;
+        doc.setFont("helvetica", "normal");
+        Object.entries(data).forEach(([key, val]) => {
+            if(val && y < 260) {
+                doc.setFont("helvetica", "bold");
+                doc.text(`${key.toUpperCase()}:`, 20, y);
+                doc.setFont("helvetica", "normal");
+                doc.text(String(val), 80, y);
+                y += 8;
+            }
+        });
+
+        doc.setFontSize(8);
+        const lgpdTxt = "CONSENTIMENTO: Ao assinar o presente termo, consinto e concordo que a Câmara Municipal de Curitiba... conforme a Lei nº 13.709/2018 (LGPD)."; [cite: 63]
+        doc.text(doc.splitTextToSize(lgpdTxt, 170), 20, 270);
+        
+        doc.save(`Form2_CMC_${data.nome}.pdf`);
+    }
+</script>
+</body>
+</html>
